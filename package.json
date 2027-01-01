@@ -1,0 +1,11 @@
+{
+  "name": "all-sites",
+  "version": "1.0.0",
+  "description": "Open-source web templates and starter kits built for startups.",
+  "scripts": {
+    "dev": "npx serve templates",
+    "start": "npx serve templates"
+  },
+  "license": "MIT",
+  "keywords": ["templates", "startup", "landing-page", "dashboard", "auth"]
+}
