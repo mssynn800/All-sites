@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — All-sites</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <h2>Sign in to your account</h2>
+    <form onsubmit="event.preventDefault(); alert('Demo login submitted — connect your auth provider here.');">
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@startup.com" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="••••••••" required />
+      <button type="submit" class="btn-primary">Sign In</button>
+    </form>
+    <p style="margin-top: 1rem; font-size: 0.9rem; text-align: center;">
+      <a href="index.html">← Back to home</a>
+    </p>
+  </div>
+</body>
+</html>
