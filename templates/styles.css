@@ -1,0 +1,43 @@
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #111827;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.nav .logo { font-weight: 700; font-size: 1.1rem; }
+.nav nav { display: flex; gap: 1.25rem; align-items: center; }
+.nav a { text-decoration: none; color: var(--text); font-size: 0.95rem; }
+
+.hero { max-width: 720px; margin: 5rem auto 3rem; text-align: center; padding: 0 1.5rem; }
+.hero h1 { font-size: 2.75rem; letter-spacing: -0.03em; margin-bottom: 1rem; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; }
+.actions { display: flex; gap: 1rem; justify-content: center; }
+
+.btn-primary, .btn-secondary, .btn-outline { padding: 0.65rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 500; font-size: 0.95rem; border: 1px solid var(--accent); cursor: pointer; }
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-secondary, .btn-outline { background: transparent; color: var(--accent); }
+
+.grid { max-width: 960px; margin: 0 auto 4rem; padding: 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+.card h3 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+.auth-wrap { max-width: 380px; margin: 6rem auto; padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.auth-wrap h2 { margin-bottom: 1.25rem; }
+.auth-wrap label { display: block; font-size: 0.9rem; margin-bottom: 0.35rem; font-weight: 500; }
+.auth-wrap input { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 1rem; }
+.auth-wrap button { width: 100%; }
+
+.layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.sidebar { background: var(--surface); border-right: 1px solid var(--border); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.sidebar a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+.sidebar a.active, .sidebar a:hover { color: var(--text); font-weight: 600; }
+.dash-main { padding: 2rem; }
+.dash-main h1 { margin-bottom: 1.5rem; font-size: 1.5rem; }
