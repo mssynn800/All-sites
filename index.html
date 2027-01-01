@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A practical starting point for building your business, from testing an idea to finding funding and managing growth.">
+    <title>Launchpad — A better start for your business</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #192c27;
+        --muted: #687670;
+        --paper: #f7f8f4;
+        --white: #fff;
+        --green: #28664f;
+        --green-dark: #204e3e;
+        --line: #e4e9e3;
+        --lime: #d8ee8b;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+
+      a { color: inherit; }
+
+      .shell {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 76px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 1.08rem;
+        font-weight: 750;
+        letter-spacing: -.04em;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--green);
+        color: white;
+        font-size: 1rem;
+      }
+
+      .topbar nav { display: flex; gap: 28px; }
+      .topbar nav a {
+        color: #52625b;
+        font-size: .9rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .topbar nav a:hover { color: var(--green); }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 18px auto 64px;
+        padding: 72px 72px 68px;
+        border-radius: 24px;
+        background: var(--green-dark);
+        color: white;
+      }
+
+      .hero::after {
+        position: absolute;
+        top: -145px;
+        right: -70px;
+        width: 420px;
+        height: 420px;
+        border: 1px solid rgb(255 255 255 / 15%);
+        border-radius: 50%;
+        box-shadow: 0 0 0 48px rgb(255 255 255 / 4%), 0 0 0 96px rgb(255 255 255 / 3%);
+        content: "";
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--lime);
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 670px;
+        margin: 0;
+        font-size: clamp(2.7rem, 6vw, 4.75rem);
+        font-weight: 650;
+        letter-spacing: -.065em;
+        line-height: 1.03;
+      }
+
+      .hero-copy {
+        max-width: 515px;
+        margin: 22px 0 30px;
+        color: #d4e1d8;
+        font-size: 1.08rem;
+      }
+
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: white;
+        font-size: .94rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .hero-link:hover { color: var(--lime); }
+      .hero-link span { font-size: 1.2rem; }
+
+      .resources { padding-bottom: 76px; }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 25px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 3vw, 2.35rem);
+        letter-spacing: -.05em;
+        line-height: 1.1;
+      }
+
+      .section-heading p {
+        margin: 9px 0 0;
+        color: var(--muted);
+      }
+
+      .search {
+        position: relative;
+        width: min(300px, 100%);
+        flex: 0 0 auto;
+      }
+
+      .search label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      .search input {
+        width: 100%;
+        padding: 13px 15px 13px 42px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: white;
+        color: var(--ink);
+        font: inherit;
+        font-size: .9rem;
+      }
+
+      .search input:focus {
+        border-color: var(--green);
+        outline: 3px solid rgb(40 102 79 / 14%);
+      }
+
+      .search-icon {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        color: #7a8980;
+        font-size: 1.15rem;
+        transform: translateY(-53%);
+        pointer-events: none;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 26px 0 22px;
+      }
+
+      .filter {
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: #58675f;
+        cursor: pointer;
+        font: inherit;
+        font-size: .82rem;
+        font-weight: 650;
+      }
+
+      .filter:hover, .filter[aria-pressed="true"] {
+        border-color: var(--green);
+        background: var(--green);
+        color: white;
+      }
+
+      .filter:focus-visible, a:focus-visible {
+        outline: 3px solid #a4c958;
+        outline-offset: 3px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        display: flex;
+        min-height: 220px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: var(--white);
+        text-decoration: none;
+        transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: #cbd9c9;
+        box-shadow: 0 12px 28px rgb(26 54 40 / 7%);
+      }
+
+      .card-top {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 19px;
+      }
+
+      .icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border-radius: 12px;
+        background: #edf4e8;
+        color: var(--green);
+        font-size: 1.2rem;
+      }
+
+      .category {
+        color: #748078;
+        font-size: .72rem;
+        font-weight: 750;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.08rem;
+        letter-spacing: -.025em;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: .89rem;
+      }
+
+      .card .visit {
+        margin-top: auto;
+        padding-top: 18px;
+        color: var(--green);
+        font-size: .82rem;
+        font-weight: 750;
+      }
+
+      .empty {
+        display: none;
+        padding: 36px 20px;
+        border: 1px dashed #cbd6cb;
+        border-radius: 14px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      footer {
+        padding: 22px 0 34px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .82rem;
+      }
+
+      @media (max-width: 760px) {
+        .hero { padding: 54px 38px; }
+        .hero::after { right: -250px; }
+        .section-heading { align-items: flex-start; flex-direction: column; }
+        .search { width: 100%; }
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 520px) {
+        .shell { width: min(100% - 32px, 1120px); }
+        .topbar { min-height: 66px; }
+        .topbar nav { gap: 16px; }
+        .topbar nav a { font-size: .8rem; }
+        .hero { margin: 12px auto 48px; padding: 46px 26px; border-radius: 18px; }
+        .hero-copy { font-size: 1rem; }
+        .grid { grid-template-columns: 1fr; }
+        .card { min-height: 200px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="shell topbar">
+      <a class="brand" href="#" aria-label="Launchpad home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        Launchpad
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#resources">Explore resources</a>
+        <a href="#about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shell hero" id="about" aria-labelledby="hero-title">
+        <p class="eyebrow">Your business starts here</p>
+        <h1 id="hero-title">Big ideas need a good place to start.</h1>
+        <p class="hero-copy">A hand-picked guide to the tools and knowledge that help turn an early idea into a thriving business.</p>
+        <a class="hero-link" href="#resources">Find your next step <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="shell resources" id="resources" aria-labelledby="resources-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="resources-title">The startup toolkit</h2>
+            <p>Useful, trusted resources for every stage of your journey.</p>
+          </div>
+          <div class="search">
+            <label for="resource-search">Search startup resources</label>
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="resource-search" type="search" placeholder="Search resources…" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter resources by topic">
+          <button class="filter" type="button" aria-pressed="true" data-filter="all">All resources</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="planning">Plan</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="funding">Fund</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="growth">Grow</button>
+          <button class="filter" type="button" aria-pressed="false" data-filter="operations">Run</button>
+        </div>
+
+        <div class="grid" id="resource-grid">
+          <a class="card" data-category="planning" href="https://www.sba.gov/business-guide/plan-your-business" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">✦</span><span class="category">Plan</span></div>
+            <h3>Build your business plan</h3>
+            <p>Research your market, shape your idea, and map out the first steps.</p>
+            <span class="visit">Explore the SBA guide ↗</span>
+          </a>
+          <a class="card" data-category="planning" href="https://www.ycombinator.com/library" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">◉</span><span class="category">Plan</span></div>
+            <h3>Learn the startup basics</h3>
+            <p>Practical advice on finding customers, building a product, and getting started.</p>
+            <span class="visit">Browse the YC Library ↗</span>
+          </a>
+          <a class="card" data-category="funding" href="https://www.sba.gov/funding-programs" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">$</span><span class="category">Fund</span></div>
+            <h3>Find funding options</h3>
+            <p>Compare loans, investment programs, and other ways to finance your business.</p>
+            <span class="visit">Explore funding programs ↗</span>
+          </a>
+          <a class="card" data-category="growth" href="https://www.score.org/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">◎</span><span class="category">Grow</span></div>
+            <h3>Talk to a mentor</h3>
+            <p>Get free guidance and workshops from experienced business mentors.</p>
+            <span class="visit">Connect with SCORE ↗</span>
+          </a>
+          <a class="card" data-category="operations" href="https://www.sba.gov/business-guide/manage-your-business" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">▤</span><span class="category">Run</span></div>
+            <h3>Manage your business</h3>
+            <p>Get guidance on hiring, taxes, insurance, and the day-to-day details.</p>
+            <span class="visit">Read the business guide ↗</span>
+          </a>
+          <a class="card" data-category="operations" href="https://www.irs.gov/businesses/small-businesses-self-employed" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="icon" aria-hidden="true">▧</span><span class="category">Run</span></div>
+            <h3>Get tax-ready</h3>
+            <p>Understand federal tax responsibilities and find essential small-business forms.</p>
+            <span class="visit">Visit the IRS guide ↗</span>
+          </a>
+        </div>
+        <p class="empty" id="empty-state" role="status">No resources match your search. Try another topic or keyword.</p>
+      </section>
+    </main>
+
+    <footer class="shell">
+      <p>Launchpad is an independent guide. Resources are provided by their respective organizations.</p>
+    </footer>
+
+    <script>
+      const filters = document.querySelectorAll(".filter");
+      const cards = document.querySelectorAll(".card");
+      const search = document.querySelector("#resource-search");
+      const emptyState = document.querySelector("#empty-state");
+      let activeFilter = "all";
+
+      function updateResources() {
+        const query = search.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
+          const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+          const visible = matchesCategory && matchesSearch;
+          card.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+
+        emptyState.style.display = visibleCount ? "none" : "block";
+      }
+
+      filters.forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+          filters.forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+          updateResources();
+        });
+      });
+
+      search.addEventListener("input", updateResources);
+    </script>
+  </body>
+</html>
